@@ -1,4 +1,4 @@
-namespace core;
+namespace stats_survival_core;
 
 import std;
 

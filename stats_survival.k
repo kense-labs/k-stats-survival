@@ -1,7 +1,7 @@
 namespace stats_survival;
 
 import std;
-import .internal.core;
+import .internal.stats_survival_core;
 
 struct SurvivalCurve {
     ok:      bool    = false,
@@ -30,7 +30,7 @@ fn survival_curve(initial_n: i64, events: const i64[:], censored: const i64[:]) 
             return SurvivalCurve { ok: false, rc: 2, .. };
         }
         if at_risk > 0 {
-            surv = core::km_step(surv, events[i], at_risk);
+            surv = stats_survival_core::km_step(surv, events[i], at_risk);
         }
         out.s[i] = surv;
         at_risk -= (events[i] + censored[i]);
