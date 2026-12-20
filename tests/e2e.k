@@ -14,5 +14,10 @@ fn main() {
     let bad = stats_survival::survival_curve(10, bad_ev[..], bad_ce[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(stats_survival::survival_diagnostic(bad.rc) == "events plus censored exceed at-risk cohort");
+
+    let b1 = stats_survival::survival_curve(0, ev[..], ce[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(stats_survival::survival_diagnostic(0) == "ok");
+    assert(stats_survival::survival_diagnostic(1) == "invalid cohort size or step count");
     print("E2E OK");
 }
