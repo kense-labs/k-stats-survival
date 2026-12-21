@@ -11,13 +11,13 @@ struct SurvivalCurve {
     s:       f64[16] = [1.0; 16],
 }
 
-fn survival_diagnostic(rc: i64) -> const u8[:] {
+inline fn survival_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid cohort size or step count"; }
     return "events plus censored exceed at-risk cohort";
 }
 
-fn survival_curve(initial_n: i64, events: const i64[:], censored: const i64[:]) -> SurvivalCurve {
+inline fn survival_curve(initial_n: i64, events: const i64[:], censored: const i64[:]) -> SurvivalCurve {
     let m = events.len;
     if initial_n < 1 || m < 1 || m > 16 || censored.len != m {
         return SurvivalCurve { ok: false, rc: 1, .. };
